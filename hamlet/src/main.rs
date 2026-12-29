@@ -299,6 +299,9 @@ async fn main() -> anyhow::Result<()> {
             .into_iter()
             .map(|(stack, count)| format!("{stack} {count}"))
             .collect();
+        if lines.is_empty() {
+            anyhow::bail!("Empty stack fold , nothing to write")
+        }
         let file = fs::File::create(&path)?;
         inferno::flamegraph::from_lines(
             &mut inferno::flamegraph::Options::default(),
